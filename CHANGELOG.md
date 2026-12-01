@@ -8,6 +8,7 @@
 ## [Unreleased]
 
 ### 変更
+- CodeQL を既定セットアップから詳細設定ワークフロー（`.github/workflows/codeql.yml`）へ移行し、`java-kotlin` は `:app:assembleDebug` の手動ビルドで解析、`actions` と `javascript-typescript` も継続解析する構成に変更 (#169)
 - Release 最適化検証 CI のネイティブシンボル表検証を、抽出されたシンボルが存在する場合に照合する動的検証に改修。配布元でシンボルが削除された依存ライブラリ（DataStore 1.3.0 以降等）の更新時に CI が誤検知で失敗する問題を解消
 - `renovate.json` の `extends` から、中央プリセットで解除済みの非推奨プリセット（`options/schedule`・`options/security`）への参照を削除した。スケジュール・待機期間・自動マージ等は中央側で既に解除されているため更新の挙動は変わらず、Dependency Dashboard の警告表示が消える。
 
