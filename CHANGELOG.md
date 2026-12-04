@@ -10,6 +10,7 @@
 ### Fixed
 
 - GitHub Actions の CI・Release にジョブ単位の最小権限を明示し、Code scanning の権限未指定の指摘に対応。
+- Codecov のアップロード認証を GitHub Actions の OIDC に移行し、アップロードを行うジョブにのみ `id-token: write` を付与。
 
 ### 変更
 - CodeQL を既定セットアップから詳細設定ワークフロー（`.github/workflows/codeql.yml`）へ移行し、`java-kotlin` は `:app:assembleDebug` の手動ビルドで解析、`actions` と `javascript-typescript` も継続解析する構成に変更 (#169)
