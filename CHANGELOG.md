@@ -13,6 +13,7 @@
 - Codecov のアップロード認証を GitHub Actions の OIDC に移行し、アップロードを行うジョブにのみ `id-token: write` を付与。
 
 ### 変更
+- `.gitignore` に `.env.*`（`.env.example` は除く）を追加し、`.env.production` などの環境変数ファイルを誤ってコミットしないようにした。
 - pnpm の版を `package.json` の `packageManager` から `mise.toml` に移した。開発の準備に `mise install` が必要になる。CI は pnpm を使わないため変更なし。
 - CodeQL を既定セットアップから詳細設定ワークフロー（`.github/workflows/codeql.yml`）へ移行し、`java-kotlin` は `:app:assembleDebug` の手動ビルドで解析、`actions` と `javascript-typescript` も継続解析する構成に変更 (#169)
 - Release 最適化検証 CI のネイティブシンボル表検証を、抽出されたシンボルが存在する場合に照合する動的検証に改修。配布元でシンボルが削除された依存ライブラリ（DataStore 1.3.0 以降等）の更新時に CI が誤検知で失敗する問題を解消
