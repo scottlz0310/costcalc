@@ -140,6 +140,10 @@ adb install app\build\outputs\apk\debug\app-debug.apk
 **クローン後に一度だけ** 下記を実行すること（未実行だとフックは動作しない）。
 
 ```bash
+# pnpm を入れる（版は mise.toml）。mise install は PATH に入れないため、
+# mise activate で有効化するか、コマンドに mise exec -- を付ける
+mise install
+
 # lefthook をインストールしてフックを登録
 pnpm install
 ```
