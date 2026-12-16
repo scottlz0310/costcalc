@@ -9,6 +9,7 @@
 
 ### Added
 
+- 共有 lint（`scottlz0310/.github` の `workflow-lint` と `data-lint`）を、commit 時（lefthook）と CI に導入した。ワークフローの構文と意味、JSON / YAML の構文を検査する。
 - `.gitattributes` を追加し、改行を LF に固定した（Windows の `core.autocrlf` で CRLF の作業ツリーになっても、リポジトリの内容は LF のまま）。`gradlew.bat` などのバッチファイルは、動作のため CRLF でチェックアウトする。
 
 ### Fixed
