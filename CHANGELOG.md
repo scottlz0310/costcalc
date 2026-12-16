@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `.gitattributes` を追加し、改行を LF に固定した（Windows の `core.autocrlf` で CRLF の作業ツリーになっても、リポジトリの内容は LF のまま）。`gradlew.bat` などのバッチファイルは、動作のため CRLF でチェックアウトする。
+
 ### Fixed
 
 - GitHub Actions の CI・Release にジョブ単位の最小権限を明示し、Code scanning の権限未指定の指摘に対応。

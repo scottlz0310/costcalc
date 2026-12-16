@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Windows のバッチファイルは CRLF でないと動かないことがある。
+*.bat text eol=crlf
