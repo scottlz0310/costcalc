@@ -49,14 +49,14 @@ jobs:
           - api_level: '37.0'
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           java-version: '25'
           distribution: 'temurin'
 
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             ~/.gradle/caches
@@ -101,7 +101,7 @@ jobs:
 
       - name: UI テストを実行
         id: ui-tests
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: ${{ matrix.api_level }}
           arch: x86_64
@@ -118,7 +118,7 @@ jobs:
             bash .github/scripts/check-avd-target.sh 'android-${{ matrix.api_level }}' "$ANDROID_AVD_HOME/test.ini"
             bash .github/scripts/run-ui-tests.sh
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: android-ui-test-report-api-${{ matrix.api_level }}-${{ github.run_number }}
