@@ -1,3 +1,3 @@
 # 開発で使うツールと版。`mise install` で入れる（lefthook は package.json の devDependencies、ktlint は .ktlint-version が持つ）。
 [tools]
-pnpm = "12.30.0"
+pnpm = "12.30.1"
